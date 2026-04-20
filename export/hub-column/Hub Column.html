@@ -1,0 +1,277 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Hub Column — Hunger, Resistance, and Resilience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0b0c;
+    --gold: #d4a656;
+    --gold-dim: rgba(212,166,86,0.5);
+    --gold-faint: rgba(212,166,86,0.22);
+    --gold-ghost: rgba(212,166,86,0.1);
+    --cream: #f0e6d2;
+    --muted: #a89274;
+    --serif: "Playfair Display", Georgia, serif;
+    --sans: "Inter", system-ui, sans-serif;
+    --mono: "JetBrains Mono", monospace;
+  }
+  html, body { margin: 0; padding: 0; background: #000; }
+  body { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+
+  .stage-outer { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+  .stage {
+    width: 2715px; height: 1200px;
+    position: relative;
+    background: var(--bg);
+    transform-origin: center center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  /* Atmosphere */
+  .atm-1 { position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(30,28,22,0.5) 0%, var(--bg) 75%); }
+  .atm-2 { position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 30% 40%, rgba(212,166,86,0.025) 0%, transparent 45%),
+      radial-gradient(circle at 70% 60%, rgba(212,166,86,0.02) 0%, transparent 45%); }
+  .atm-3 { position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.35) 100%);
+    pointer-events: none; }
+
+  /* ---------- LEFT: Intro panel ---------- */
+  .intro {
+    position: absolute;
+    left: 100px; top: 80px;
+    width: 1520px; height: 1040px;
+    border: 1px solid var(--gold-faint);
+    padding: 60px 100px;
+    box-sizing: border-box;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .intro-eyebrow {
+    font-family: var(--sans);
+    font-size: 22px; font-weight: 700;
+    letter-spacing: 0.4em; color: var(--gold);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .intro-title {
+    font-family: var(--serif);
+    font-size: 72px; font-weight: 700;
+    color: var(--cream);
+    line-height: 1.08; letter-spacing: -0.01em;
+    text-align: center;
+  }
+  .intro-sub {
+    font-family: var(--serif); font-style: italic;
+    font-size: 26px;
+    color: var(--gold);
+    text-align: center;
+    margin-top: 20px; line-height: 1.4;
+  }
+  .intro-rule {
+    width: 100%; height: 1px;
+    background: var(--gold-faint);
+    margin: 32px 0 28px;
+  }
+  .intro-body {
+    font-family: var(--sans); font-size: 22px; line-height: 1.55;
+    color: var(--cream); font-weight: 300;
+    text-align: justify;
+    hyphens: auto;
+    max-width: 1220px;
+  }
+  .intro-body p { margin: 0 0 16px; }
+  .intro-body p:last-child { margin-bottom: 0; }
+  .accent { color: var(--gold); font-weight: 500; }
+
+  /* ---------- RIGHT: Navigation buttons ---------- */
+  .nav {
+    position: absolute;
+    left: 1720px; top: 80px;
+    width: 895px; height: 1040px;
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+  }
+  .btn {
+    position: relative;
+    width: 100%; height: 320px;
+    border: 1px solid var(--gold-faint);
+    background: transparent;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    overflow: visible;
+  }
+  /* Inner gold hairlines top and bottom — static, subtle */
+  .btn::before,
+  .btn::after {
+    content: "";
+    position: absolute;
+    left: 24%; right: 24%;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.7;
+  }
+  .btn::before { top: 34px; }
+  .btn::after { bottom: 34px; }
+
+  /* Outer glow behind the whole card — prominent, slow, synchronized */
+  .btn-glow {
+    position: absolute; inset: -6px;
+    pointer-events: none;
+    border: 1px solid var(--gold);
+    box-shadow:
+      0 0 44px rgba(212,166,86,0.55),
+      0 0 14px rgba(212,166,86,0.7),
+      inset 0 0 50px rgba(212,166,86,0.12);
+    animation: pulse-glow 7s ease-in-out infinite;
+  }
+
+  .btn-title {
+    font-family: var(--serif);
+    font-size: 58px; font-weight: 700;
+    color: var(--cream);
+    letter-spacing: -0.01em;
+    text-align: center;
+    line-height: 1.1;
+  }
+  .btn-sub {
+    font-family: var(--sans);
+    font-size: 22px; font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-align: center;
+    margin-top: 18px;
+    max-width: 620px;
+    line-height: 1.4;
+  }
+
+  /* Tiny corner cue — synchronized subtle pulse */
+  .btn-cue {
+    position: absolute; right: 26px; bottom: 26px;
+    width: 14px; height: 14px;
+    border: 1px solid var(--gold-dim);
+    border-radius: 50%;
+    box-sizing: border-box;
+  }
+  .btn-cue::after {
+    content: "";
+    position: absolute; inset: 3px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.5;
+    animation: cue-pulse 7s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.55; }
+    50%      { opacity: 1; }
+  }
+  @keyframes cue-pulse {
+    0%, 100% { opacity: 0.35; }
+    50%      { opacity: 1; box-shadow: 0 0 10px rgba(212,166,86,0.6); }
+  }
+
+  /* Footer credit — tiny asterisked note at the very bottom */
+  .credit {
+    position: absolute;
+    left: 100px; right: 100px; bottom: 32px;
+    font-family: var(--sans);
+    font-size: 16px; font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    opacity: 0.7;
+    text-align: center;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+  }
+  .credit .asterisk {
+    color: var(--gold);
+    font-style: normal;
+    font-weight: 700;
+    margin-right: 6px;
+  }
+
+</style>
+</head>
+<body>
+<div class="stage-outer">
+  <div class="stage" id="stage">
+    <div class="atm-1"></div>
+    <div class="atm-2"></div>
+    <div class="atm-3"></div>
+
+    <!-- LEFT: Intro panel -->
+    <div class="intro">
+      <div class="intro-eyebrow">Cuban Digital Art &amp; Exhibitions</div>
+      <div class="intro-title">Hunger, Resistance,<br/>and Resilience</div>
+      <div class="intro-sub">
+        Center for Humanities and Digital Research<br/>
+        University of Central Florida
+      </div>
+      <div class="intro-rule"></div>
+      <div class="intro-body">
+        <p>The digital divide in Cuba is more pronounced than in any other Latin American country. The works presented in this exhibit have been produced under conditions of scarce connectivity, where internet and digital technology access for artists not supported by state institutions is financially prohibitive and highly monitored.</p>
+
+        <p>The rise of digital art from Cuba provides a unique example of artists expanding the frontiers of the island's rich artistic history, regardless of conditions of scarcity and unpredictability. The digital turn within Cuban art is a watershed moment and a testament to the constant growth and innovation of Cuban artists.</p>
+
+        <p>Some artists featured in this exhibit have been working without the approval of the Cuban government, prohibited from exhibiting their works under <span class="accent">Decree 349</span>. Others are currently able to openly exhibit through state-supported venues. What unites them is their contribution to the digital turn and their work's ability to convey the endurance of artists in the face of deep and growing scarcity.</p>
+
+        <p>Members of the <span class="accent">San Isidro Movement</span>, an independent arts collective based in Havana, have spearheaded Cuba's turn to digital production and dissemination. During the COVID-19 lockdowns, members were prominently involved in the 2021 mass protests that shook the island. Their unique utilization of digital technology emerges as a resourceful approach through which artists create and share works contending with themes of hunger, resistance, and resilience.</p>
+      </div>
+    </div>
+
+    <!-- RIGHT: three nav buttons -->
+    <div class="nav">
+      <div class="btn">
+        <div class="btn-glow"></div>
+        <div class="btn-title">History of Cuba</div>
+        <div class="btn-sub">The island's story, from Revolution to Resistance</div>
+        <div class="btn-cue"></div>
+      </div>
+
+      <div class="btn">
+        <div class="btn-glow"></div>
+        <div class="btn-title">The Artists</div>
+        <div class="btn-sub">Digital works born from scarcity and dissent</div>
+        <div class="btn-cue"></div>
+      </div>
+
+      <div class="btn">
+        <div class="btn-glow"></div>
+        <div class="btn-title">Geography of Resistance</div>
+        <div class="btn-sub">Maps, connectivity, and the digital divide</div>
+        <div class="btn-cue"></div>
+      </div>
+    </div>
+
+    <!-- Footer credit -->
+    <div class="credit">
+      <span class="asterisk">*</span>
+      Materials for the Cuban Digital Art Project were researched, gathered, and managed by Dr. Karina Lissette Cespedes and John Venecek.
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const stage = document.getElementById('stage');
+    const W = 2715, H = 1200;
+    function fit() {
+      const sx = window.innerWidth / W;
+      const sy = window.innerHeight / H;
+      const s = Math.min(sx, sy);
+      stage.style.transform = `scale(${s})`;
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>
